@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HAPPY ALLEEE💗</title>
+
+    <script>
+        var runCount = 0;
+        var msgIndex = 0;
+
+        function playMusic() {
+            var music = document.getElementById("bgm");
+            music.play();
+        }
+
+        function changeMessage() {
+            playMusic();
+            var msgs = [
+                "NEE SHERIIKUM ADIPOLI AAH 💕",
+                "NEE NALLA CARING AAH>>> 😍",
+                "YOU ARE A GEMM🌸",
+                " ITHOKKE KAND ISHTAPETTALL ORU HOTWHEELS VAANGI THERNMM😌",
+                "HAPPY AAYIT IRIKKEEEE 💖"
+            ];
+            document.getElementById("msg").innerHTML = msgs[msgIndex];
+            msgIndex = (msgIndex + 1) % msgs.length;
+        }
+
+        function runAway() {
+            playMusic();
+            runCount++;
+            var btn = document.getElementById("noBtn");
+
+            var x = Math.floor(Math.random() * (window.innerWidth - 120));
+            var y = Math.floor(Math.random() * (window.innerHeight - 60));
+
+            btn.style.position = "absolute";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+
+            btn.innerHTML = "NO (" + runCount + ") 😈";
+
+            if (runCount >= 8) {
+                alert("You don’t really have a NO option 😌💗");
+            }
+        }
+
+        function finalSurprise() {
+            playMusic();
+            alert("Surprise 💕\nYou’re very special to me 🌷");
+        }
+
+        function heartRain() {
+            var heart = document.createElement("div");
+            heart.innerHTML = "💗";
+            heart.style.position = "absolute";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = "0px";
+            heart.style.fontSize = "22px";
+
+            document.body.appendChild(heart);
+
+            var fall = setInterval(function () {
+                heart.style.top = (heart.offsetTop + 2) + "px";
+                if (heart.offsetTop > window.innerHeight) {
+                    clearInterval(fall);
+                    heart.remove();
+                }
+            }, 30);
+        }
+
+        setInterval(heartRain, 500);
+    </script>
+</head>
+
+<body bgcolor="lightpink" onclick="playMusic()">
+
+    <!-- Soft background music -->
+    <audio id="bgm" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+    </audio>
+
+    <center>
+        <h1>AADHYEEEEE 🌸</h1>
+
+        <p id="msg">
+            I made this page only for you 💗
+        </p>
+
+        <button onclick="changeMessage()">Click me 😄</button>
+        <br><br>
+
+        <p>Do you like this little surprise? 😌</p>
+
+        <button onclick="finalSurprise()">YES 💖</button>
+        <button id="noBtn" onclick="runAway()">NO 🙄</button>
+
+        <br><br><br>
+
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="280">
+
+        <p>
+            U REALLY DESERVE TO SEE THISS 🌷
+        </p>
+    </center>
+
+</body>
+</html>
+
+
